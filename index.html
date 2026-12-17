@@ -13,9 +13,13 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="film.css">
+<link rel="stylesheet" href="plus.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&!sessionStorage.vu){sessionStorage.vu=1;document.documentElement.classList.add("is-opening")}</script><div class="opening" aria-hidden="true"><i style="--far:2.9"><b></b></i><i style="--far:2.1"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:2.1"><b></b></i><i style="--far:2.9"><b></b></i><i style="--far:2.5"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:0.7"><b></b></i><i style="--far:0.7"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:2.5"><b></b></i><i style="--far:2.5"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:0.7"><b></b></i><i style="--far:0.7"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:2.5"><b></b></i><i style="--far:2.9"><b></b></i><i style="--far:2.1"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:1.6"><b></b></i><i style="--far:2.1"><b></b></i><i style="--far:2.9"><b></b></i></div>
 <a class="skip" href="#sites">Aller aux projets</a>
 
 <header class="top wrap" id="haut">
@@ -34,7 +38,7 @@
     <div class="stage">
       <img class="stage__photo" src="assets/img/hero.webp" alt="Ethan Pierre en t-shirt blanc, en extérieur, devant une forêt et un ciel bleu" fetchpriority="high">
       <h1 id="titre"><span class="sr">Ethan Pierre, créateur de contenu et webdesigner</span>
-        <span aria-hidden="true"><span>CRÉAT<i style="--b:1">E</i><i style="--b:2">U</i><i style="--b:3">R</i></span><span>DE CON<i style="--b:1">T</i><i style="--b:2">E</i><i style="--b:3">N</i><i style="--b:4">U</i></span><span>&amp; WEBDESIGN</span></span></h1>
+        <span aria-hidden="true"><span>CRÉAT<i style="--b:1">E</i><i style="--b:2">U</i><i style="--b:3">R</i></span><span>DE CON<i style="--b:1">T</i><i style="--b:2">E</i><i style="--b:3">N</i><i style="--b:4">U</i></span><span><b class="pull" data-motion>&amp; WEBDESIGN<b class="pull__frame"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><svg viewBox="0 0 24 24"><path d="M3 2l17 9-7.5 2L9 20z"/></svg></b></b></span></span></h1>
       <div class="stage__aside">
         <p>MON CV EN VIDÉO.</p>
         <video muted loop playsinline autoplay preload="metadata" poster="assets/img/cv-cle.webp" src="assets/video/cv-video-loop.mp4" aria-hidden="true" tabindex="-1"></video>
@@ -50,8 +54,22 @@
     </div>
   </section>
 
-  <section class="wrap block" id="sites" aria-labelledby="h-sites"><i class="bubble bubble--right" style="--x:-4;--y:3;--s:11" aria-hidden="true"></i><i class="bubble bubble--right" style="--x:9;--y:8.4;--s:2.6" aria-hidden="true"></i>
-    <h2 id="h-sites"><em>MES</em> SITES WEB</h2>
+  <section class="film" id="film" aria-labelledby="h-film">
+    <div class="film__stage">
+      <div class="film__words">
+        <h2 id="h-film"><em>1 MIN 23</em> <span>POUR FAIRE LE POINT<i class="film__dot" aria-hidden="true"></i></span></h2>
+        <p class="mono">MON FILM DE PRÉSENTATION, EN MOTION DESIGN.<br><span class="film__hint">CONTINUE DE DESCENDRE, LE POINT S'OUVRE.</span></p>
+      </div>
+      <div class="film__bar">
+        <div class="film__buttons"><button type="button" data-film="pause">PAUSE</button><button type="button" data-film="sound" class="film__sound">ACTIVER LE SON</button><span class="film__now" aria-hidden="true"></span></div>
+        <div class="film__line"><ol aria-label="Chapitres du film"><li style="flex:11.0"><button type="button" data-time="0">LE POINT</button></li><li style="flex:10.0"><button type="button" data-time="11">MÉTIER</button></li><li style="flex:35.0"><button type="button" data-time="21">VISUELS</button></li><li style="flex:4.8"><button type="button" data-time="56">SITES</button></li><li style="flex:7.0"><button type="button" data-time="60.8">VIDÉOS</button></li><li style="flex:8.0"><button type="button" data-time="67.8">CHIFFRES</button></li><li style="flex:7.0"><button type="button" data-time="75.8">CONTACT</button></li></ol><i class="film__head" aria-hidden="true"></i></div>
+      </div>
+    </div>
+    <div class="film__window"><video controls playsinline preload="none" poster="assets/img/film-affiche.webp" src="assets/video/film.mp4" data-small="assets/video/film-720.mp4" aria-label="Film de présentation d'Ethan Pierre"></video><i class="film__red" aria-hidden="true"></i></div>
+  </section>
+
+  <section class="wrap block" id="sites" aria-labelledby="h-sites">
+    <div class="head"><h2 id="h-sites" data-wave><em>MES</em> SITES WEB</h2><div class="sparks" data-motion aria-hidden="true"><i class="shape" data-static></i><i class="shape" data-static></i><i class="shape" data-static></i></div></div>
     <div class="grid">
         <a class="tile tile--big" href="projets/seve-studio/index.html" target="_blank" rel="noopener" aria-label="Ouvrir le site Sève, nouvel onglet">
           <span class="tile__img"><img src="assets/img/site-seve.webp" alt="Page d'accueil du site Sève" loading="lazy"><span class="ai">CRÉÉ AVEC L'IA</span></span>
@@ -86,17 +104,26 @@
     </div>
   </section>
 
-  <section class="wrap block about" id="apropos" aria-labelledby="h-about"><i class="bubble bubble--left" style="--x:-4;--y:0.4;--s:8" aria-hidden="true"></i><i class="bubble bubble--left" style="--x:5.4;--y:2.2;--s:1.7" aria-hidden="true"></i>
+  <section class="wrap block about" id="apropos" aria-labelledby="h-about">
     <div class="about__text">
-      <h2 id="h-about"><em>À PROPOS</em> DE MOI</h2>
+      <h2 id="h-about"><span class="sr">À propos de moi</span><span aria-hidden="true" data-motion class="stretch"><em>À PROP<i><b></b></i>S</em> DE MOI</span></h2>
       <div class="about__lead"><p>Je suis Ethan, basé à Bagneaux-sur-Loing, en Seine-et-Marne.</p><p class="soft">Créateur de contenu et webdesigner, je cherche un poste en marketing digital.</p><p>J'écris, je filme et je monte mes vidéos moi-même.</p><p class="soft">Je dessine aussi les visuels et je crée les sites web.</p><p>J'ai commencé par un bac STI2D, côté programmation, avant un bachelor marketing digital à MyDigitalSchool.</p><p class="soft">En alternance, j'ai fait la communication d'un camping, d'un supermarché et d'une ressourcerie.</p><p>En stage, j'ai travaillé sur des pages web, des maquettes et des supports imprimés.</p><p class="soft">À côté, je tourne des vidéos UGC pour des marques comme Bag Adventure et Urban Circus.</p><p>J'ai aussi créé Webia, mon agence web pour les TPE et les indépendants.</p><p class="soft">À l'aise face caméra, j'adapte également des scripts en anglais.</p><p>À chaque projet, je cherche le ton juste pour la marque et pour son public.</p></div>
       <a class="more" href="#parcours">voir mon parcours <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg></a>
     </div>
     <img class="about__big" src="assets/img/ethan-portrait.webp" alt="Portrait d'Ethan Pierre en extérieur, t-shirt blanc, devant une forêt" loading="lazy">
   </section>
 
-  <section class="wrap block" id="competences" aria-labelledby="h-skills"><i class="bubble bubble--right" style="--x:-3;--y:0.6;--s:7.6" aria-hidden="true"></i><i class="bubble bubble--right" style="--x:6.4;--y:5;--s:1.6" aria-hidden="true"></i>
+  <section class="cuts" aria-label="J'écris, je filme, je monte, je code, je dessine.">
+    <div class="cut cut--write is-on" aria-hidden="true"><p><i style="--i:0">J</i><i style="--i:1">'</i><i style="--i:2">É</i><i style="--i:3">C</i><i style="--i:4">R</i><i style="--i:5">I</i><i style="--i:6">S</i><b></b></p></div>
+    <div class="cut cut--film" aria-hidden="true"><p>JE FILME</p><span class="cut__rec">REC</span><span class="cut__time">00:0</span><i></i><i></i><i></i><i></i></div>
+    <div class="cut cut--edit" aria-hidden="true"><p><span style="--i:0">JE MONTE</span><span style="--i:1">JE MONTE</span><span style="--i:2">JE MONTE</span><span style="--i:3">JE MONTE</span></p><b></b></div>
+    <div class="cut cut--code" aria-hidden="true"><p><b>&lt;</b><span>JE CODE</span><b>/&gt;</b></p></div>
+    <div class="cut cut--draw" aria-hidden="true"><svg viewBox="0 0 1000 190"><text x="500" y="150" text-anchor="middle" textLength="930">JE DESSINE</text><rect x="31" y="41" width="10" height="10" style="--i:0"/><rect x="495" y="41" width="10" height="10" style="--i:1"/><rect x="959" y="41" width="10" height="10" style="--i:2"/><rect x="31" y="147" width="10" height="10" style="--i:3"/><rect x="495" y="147" width="10" height="10" style="--i:4"/><rect x="959" y="147" width="10" height="10" style="--i:5"/></svg></div>
+  </section>
+
+  <section class="wrap block" id="competences" aria-labelledby="h-skills">
     <h2 class="sr" id="h-skills">Compétences</h2>
+    <div class="shapes" data-motion aria-hidden="true"><i class="shape" data-morph="0"></i><i class="shape" data-morph="1"></i><i class="shape" data-morph="2"></i></div>
     <ul class="skills">
         <li class="skill">
           <h3><button type="button" aria-expanded="false" aria-controls="skill-0">
@@ -143,17 +170,18 @@
     </ul>
   </section>
 
-  <section class="wrap block" id="cv-video" aria-labelledby="h-cv"><i class="bubble bubble--left" style="--x:-3.4;--y:0.6;--s:7.6" aria-hidden="true"></i><i class="bubble bubble--left" style="--x:5.6;--y:1.4;--s:2.2" aria-hidden="true"></i>
-    <div class="split"><h2 id="h-cv"><em>ET SI ON FAISAIT</em> MIEUX QU'UN CV ?</h2>
+  <section class="wrap block" id="cv-video" aria-labelledby="h-cv">
+    <div class="split"><h2 id="h-cv"><em>ET SI ON FAISAIT</em> <span class="sr">MIEUX</span><span aria-hidden="true"><span class="hop" data-motion><i style="--i:0">M</i><i style="--i:1">I</i><i style="--i:2">E</i><i style="--i:3">U</i><i style="--i:4">X</i></span></span> QU'UN CV ?</h2>
       <p class="mono">CONCEPT, SCRIPT, TOURNAGE ET MONTAGE.<br><span>MON CV EN 1 MIN 29, DIFFUSÉ SUR LINKEDIN.</span></p></div>
     <video class="player" id="cv-player" controls playsinline preload="metadata" poster="assets/img/cv-affiche.webp" src="assets/video/cv-video.mp4" aria-label="CV vidéo d'Ethan Pierre"></video>
   </section>
 
-  <section class="block" id="videos" aria-labelledby="h-videos"><i class="bubble bubble--right" style="--x:-4.4;--y:-0.6;--s:10" aria-hidden="true"></i><i class="bubble bubble--right" style="--x:7.4;--y:2;--s:2" aria-hidden="true"></i>
+  <div class="band band--blue" data-motion><div class="band__track"><p><span>Bag Adventure</span><i class="shape" data-static></i><span>Urban Circus</span><i class="shape" data-static></i><span>Pack Focus</span><i class="shape" data-static></i><span>Brickly</span><i class="shape" data-static></i><span>TokPilot.io</span><i class="shape" data-static></i><span>Eagle Lock</span><i class="shape" data-static></i><span>Vocal Image</span><i class="shape" data-static></i><span>Next-Part</span><i class="shape" data-static></i></p><p aria-hidden="true"><span>Bag Adventure</span><i class="shape" data-static></i><span>Urban Circus</span><i class="shape" data-static></i><span>Pack Focus</span><i class="shape" data-static></i><span>Brickly</span><i class="shape" data-static></i><span>TokPilot.io</span><i class="shape" data-static></i><span>Eagle Lock</span><i class="shape" data-static></i><span>Vocal Image</span><i class="shape" data-static></i><span>Next-Part</span><i class="shape" data-static></i></p></div></div>
+  <section class="block" id="videos" aria-labelledby="h-videos">
     <div class="wrap">
-      <div class="split"><h2 id="h-videos"><em>MON EXPÉRIENCE</em> UGC, EN VIDÉO</h2>
+      <div class="split"><h2 id="h-videos" data-wave><em>MON EXPÉRIENCE</em> UGC, EN VIDÉO</h2>
         <p class="mono"><span class="if-hover">SURVOLE UNE VIDÉO POUR UN APERÇU.<br></span>CLIQUE POUR LA LIRE AVEC LE SON.</p></div>
-      <ul class="stats"><li><b>200+</b><span>vidéos livrées</span></li><li><b>100+</b><span>marques accompagnées</span></li><li><b>2M+</b><span>de vues cumulées</span></li><li><b>4,9/5</b><span>sur Fiverr, 65 avis</span></li></ul>
+      <ul class="stats"><li><b>200+</b><span>vidéos livrées</span></li><li><b>100+</b><span>marques accompagnées</span></li><li><b>2M+</b><span>de vues cumulées</span></li><li><b>4,9/5</b><span>sur Fiverr, 65 avis</span><svg class="ring" viewBox="0 0 100 100" data-motion data-once aria-hidden="true"><circle cx="50" cy="50" r="41"/><circle cx="50" cy="50" r="41" pathLength="1" style="--part:0.9800000000000001"/></svg></li></ul>
     </div>
     <ul class="reels" tabindex="0" aria-label="Vidéos, défilement horizontal">
         <li><button class="reel" type="button" data-video="assets/video/bag2.mp4" data-title="Bag Adventure, Le sac de voyage">
@@ -235,8 +263,11 @@
     </div>
   </section>
 
-  <section class="wrap block" id="design" aria-labelledby="h-design"><i class="bubble bubble--right" style="--x:-5;--y:0.8;--s:13" aria-hidden="true"></i><i class="bubble bubble--right" style="--x:10;--y:7.6;--s:3" aria-hidden="true"></i><i class="bubble bubble--right" style="--x:14.6;--y:5.4;--s:1.2" aria-hidden="true"></i>
-    <h2 id="h-design"><em>DESIGN</em> GRAPHIQUE<sup>[26]</sup></h2>
+  <div class="cross">
+  <div class="band band--ink" data-motion><div class="band__track"><p><span>Affiche</span><i class="shape" data-static></i><span>Identité</span><i class="shape" data-static></i><span>Recherches de logo</span><i class="shape" data-static></i><span>Logo</span><i class="shape" data-static></i><span>Maquette web</span><i class="shape" data-static></i><span>T-shirt</span><i class="shape" data-static></i><span>Couverture</span><i class="shape" data-static></i><span>Sommaire</span><i class="shape" data-static></i><span>Infographie</span><i class="shape" data-static></i></p><p aria-hidden="true"><span>Affiche</span><i class="shape" data-static></i><span>Identité</span><i class="shape" data-static></i><span>Recherches de logo</span><i class="shape" data-static></i><span>Logo</span><i class="shape" data-static></i><span>Maquette web</span><i class="shape" data-static></i><span>T-shirt</span><i class="shape" data-static></i><span>Couverture</span><i class="shape" data-static></i><span>Sommaire</span><i class="shape" data-static></i><span>Infographie</span><i class="shape" data-static></i></p></div></div>
+  <div class="band band--blue" data-motion><div class="band__track"><p><span>Photoshop</span><i class="shape" data-static></i><span>Illustrator</span><i class="shape" data-static></i><span>InDesign</span><i class="shape" data-static></i><span>Premiere Pro</span><i class="shape" data-static></i><span>After Effects</span><i class="shape" data-static></i><span>CapCut</span><i class="shape" data-static></i><span>Figma</span><i class="shape" data-static></i><span>Canva</span><i class="shape" data-static></i></p><p aria-hidden="true"><span>Photoshop</span><i class="shape" data-static></i><span>Illustrator</span><i class="shape" data-static></i><span>InDesign</span><i class="shape" data-static></i><span>Premiere Pro</span><i class="shape" data-static></i><span>After Effects</span><i class="shape" data-static></i><span>CapCut</span><i class="shape" data-static></i><span>Figma</span><i class="shape" data-static></i><span>Canva</span><i class="shape" data-static></i></p></div></div></div>
+  <section class="wrap block" id="design" aria-labelledby="h-design">
+    <div class="head"><h2 id="h-design" data-wave><em>DESIGN</em> GRAPHIQUE<sup>[26]</sup></h2><div class="tiles" data-motion aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i></div></div>
     <div class="posters">
         <figure class="work">
           <button type="button" data-image="assets/img/camping-automne.webp" data-title="La Rivière Dorée, Automne, créé avec l'IA"><img src="assets/img/camping-automne.webp" alt="Affiche « L'automne arrive au camping », feuilles d'érable sur papier beige" loading="lazy"><span class="ai">CRÉÉ AVEC L'IA</span></button>
@@ -347,9 +378,9 @@
     </div>
   </section>
 
-  <section class="dark" id="parcours" aria-labelledby="h-parcours"><i class="bubble bubble--left" style="--x:5;--y:-4;--s:9" aria-hidden="true"></i><i class="bubble bubble--left" style="--x:15.6;--y:-2;--s:3.6" aria-hidden="true"></i><i class="bubble bubble--right" style="--x:-2;--y:-5;--s:12" aria-hidden="true"></i>
+  <section class="dark" id="parcours" aria-labelledby="h-parcours">
     <div class="wrap">
-      <h2 class="focus" id="h-parcours">[ PARCOURS ]</h2>
+      <div class="dark__head"><h2 class="focus" id="h-parcours" data-wave>[ PARCOURS ]</h2><canvas class="globe" aria-hidden="true"></canvas></div>
       <p class="dark__lead">Trois alternances, deux stages et un premier job en équipe.<br>À chaque fois, une marque à faire connaître et des gens à qui parler.</p>
       <ol class="jobs">
         <li class="job"><span class="job__year">2026</span>
@@ -379,9 +410,10 @@
     </div>
   </section>
 
+  <div class="band band--blue" data-motion><div class="band__track"><p><span>Je cherche un poste</span><i class="shape" data-static></i><span>Marketing digital</span><i class="shape" data-static></i><span>Création de contenu</span><i class="shape" data-static></i><span>Community management</span><i class="shape" data-static></i><span>Porte-parole</span><i class="shape" data-static></i></p><p aria-hidden="true"><span>Je cherche un poste</span><i class="shape" data-static></i><span>Marketing digital</span><i class="shape" data-static></i><span>Création de contenu</span><i class="shape" data-static></i><span>Community management</span><i class="shape" data-static></i><span>Porte-parole</span><i class="shape" data-static></i></p></div></div>
   <section class="contact" id="contact" aria-labelledby="h-contact">
     <img class="contact__bg" src="assets/img/contact.webp" alt="" loading="lazy">
-    <div class="card">
+    <div class="card"><p class="sticker" data-motion><i class="shape" data-static="burst"></i><span>DISPO !</span></p>
       <img src="assets/img/contact-photo.webp" alt="Ethan Pierre, souriant, en chemise claire" loading="lazy">
       <h2 id="h-contact">ON TRAVAILLE ENSEMBLE ?</h2>
       <p class="mono">UN POSTE, UNE CAMPAGNE OU UN SITE À CRÉER.<br><span>ÉCRIS-MOI OU APPELLE-MOI.</span></p>
@@ -391,6 +423,7 @@
   </section>
 </main>
 
+<div class="pit" aria-hidden="true"><p class="mono if-hover">ATTRAPE UNE FORME ET LANCE-LA.</p><span class="piece piece--blue" data-shape="burst"><i></i><b>UGC</b></span><span class="piece piece--ink" data-shape="circle"><i></i><b>WEB</b></span><span class="piece piece--blue" data-shape="clover"><i></i><b>MONTAGE</b></span><span class="piece piece--line" data-shape="circle"><i></i><b>SCRIPT</b></span><span class="piece piece--ink" data-shape="burst"><i></i><b>DESIGN</b></span><span class="piece piece--blue" data-shape="spark"><i></i><b></b></span><span class="piece piece--blue" data-shape="circle"><i></i><b>SOCIAL</b></span><span class="piece piece--ink" data-shape="clover"><i></i><b>FIGMA</b></span><span class="piece piece--line" data-shape="burst"><i></i><b></b></span><span class="piece piece--line" data-shape="circle"><i></i><b>CAPCUT</b></span><span class="piece piece--ink" data-shape="spark"><i></i><b></b></span><span class="piece piece--blue" data-shape="burst"><i></i><b>TIKTOK</b></span><span class="piece piece--ink" data-shape="clover"><i></i><b></b></span><span class="piece piece--blue" data-shape="circle"><i></i><b></b></span></div>
 
 <footer class="foot wrap">
   <a class="foot__brand" href="#haut">ETHAN.P</a>
@@ -404,5 +437,9 @@
   <div class="viewer__body"></div>
 </dialog>
 <script src="script.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="plus.js" defer></script>
+<script src="pit.js" defer></script>
+<script src="film.js" defer></script>
 </body>
 </html>

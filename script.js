@@ -165,7 +165,7 @@
         observer.unobserve(entry.target);
       });
     }, { rootMargin: "0px 0px -12% 0px" });
-    $$("h2:not(.sr)").forEach((title) => {
+    $$("h2:not(.sr):not([data-wave]):not(#h-film)").forEach((title) => {
       title.classList.add("is-soft");
       observer.observe(title);
     });

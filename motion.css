@@ -1,0 +1,133 @@
+/* Motion design. Chaque élément ne bouge que lorsqu'il est à l'écran (classe is-on posée par motion.js). */
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); --snap: cubic-bezier(.7, 0, .2, 1); }
+[data-motion], [data-motion] * { animation-play-state: paused !important; }
+[data-motion].is-on, [data-motion].is-on * { animation-play-state: running !important; }
+
+/* Étoile à quatre branches par défaut ; motion.js la remplace par le tracé précis. */
+.shape { display: inline-block; flex: none; width: 1em; aspect-ratio: 1; background: currentColor; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); }
+
+/* Titre et son élément, sur la même ligne */
+.head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+
+/* Bandeaux */
+.band { margin-top: calc(var(--space) * .8); overflow: hidden; color: #fff; }
+.band--blue { background: var(--blue); }
+.band--ink { background: var(--ink); }
+.band__track { display: flex; width: max-content; animation: band 48s linear infinite; }
+.band--ink .band__track { animation-direction: reverse; }
+.band p { transform: skewX(var(--lean, 0deg)); display: flex; align-items: center; flex: none; gap: clamp(22px, 2.6vw, 50px); padding: clamp(14px, 1.5vw, 28px) clamp(11px, 1.3vw, 25px); font-weight: 600; font-size: clamp(26px, 3.6vw, 64px); line-height: 1.1; letter-spacing: -.045em; white-space: nowrap; }
+.band p:nth-child(n) { padding-right: clamp(11px, 1.3vw, 25px); }
+.band .shape { width: .8em; animation: quarter 3.2s var(--snap) infinite; }
+.band:hover .band__track { animation-play-state: paused !important; }
+.band + .block { padding-top: calc(var(--space) * .55); scroll-margin-top: 0; }
+.dark + .band { margin-top: 0; }
+@keyframes band { to { transform: translateX(-50%); } }
+@keyframes quarter { 0%, 55% { rotate: 0deg; } 100% { rotate: 90deg; } }
+
+/* Cadre de sélection */
+h1 .pull { position: relative; display: inline-block; font-weight: inherit; animation: pull 7s infinite; }
+.pull__frame { position: absolute; inset: .03em -.1em -.01em -.07em; border: 2px solid var(--blue); pointer-events: none; }
+.pull__frame > b { position: absolute; width: 9px; height: 9px; margin: -5.5px; background: #fff; border: 2px solid var(--blue); }
+.pull__frame > b:nth-child(-n+3) { top: 0; }
+.pull__frame > b:nth-child(n+6) { top: 100%; }
+.pull__frame > b:nth-child(4), .pull__frame > b:nth-child(5) { top: 50%; }
+.pull__frame > b:nth-child(1), .pull__frame > b:nth-child(4), .pull__frame > b:nth-child(6) { left: 0; }
+.pull__frame > b:nth-child(2), .pull__frame > b:nth-child(7) { left: 50%; }
+.pull__frame > b:nth-child(3), .pull__frame > b:nth-child(5), .pull__frame > b:nth-child(8) { left: 100%; }
+.pull__frame svg { position: absolute; left: 100%; top: 100%; width: clamp(20px, 2.1vw, 34px); fill: var(--ink); stroke: #fff; stroke-width: 1.5; }
+@keyframes pull {
+  0%, 34% { letter-spacing: -.05em; animation-timing-function: var(--snap); }
+  46%, 56% { letter-spacing: -.115em; animation-timing-function: var(--spring); }
+  68%, 100% { letter-spacing: -.05em; }
+}
+
+/* Étoiles */
+.sparks { position: relative; flex: none; width: clamp(84px, 10vw, 170px); aspect-ratio: 1.15; }
+.sparks .shape { position: absolute; animation: spark 4.8s infinite; }
+.sparks .shape:nth-child(1) { width: 62%; right: 0; bottom: 0; color: var(--blue); }
+.sparks .shape:nth-child(2) { width: 38%; left: 4%; top: 6%; animation-delay: -1.6s; }
+.sparks .shape:nth-child(3) { width: 20%; left: 26%; bottom: 6%; color: var(--blue); animation-delay: -3.2s; }
+@keyframes spark {
+  0%, 62% { transform: none; animation-timing-function: var(--snap); }
+  74% { transform: scale(0) rotate(90deg); animation-timing-function: var(--spring); }
+  92%, 100% { transform: scale(1) rotate(180deg); }
+}
+
+/* Trio de formes */
+.shapes { display: flex; gap: clamp(10px, 1.2vw, 22px); margin-bottom: clamp(22px, 2.6vw, 48px); }
+.shapes .shape { width: clamp(52px, 6.6vw, 116px); }
+.shapes .shape:nth-child(2) { color: var(--blue); }
+
+/* Le O qui s'étire */
+.stretch { white-space: nowrap; }
+.stretch em i { display: inline-block; position: relative; width: .76em; height: .75em; margin: 0 .045em 0 .05em; border: .125em solid currentColor; border-radius: 1em; vertical-align: -.012em; animation: stretch 5s infinite; }
+.stretch em b { position: absolute; left: .06em; top: 50%; width: .34em; height: .34em; margin-top: -.17em; border-radius: 50%; background: var(--blue); animation: roll 5s infinite; }
+@keyframes stretch {
+  0%, 22% { width: .76em; animation-timing-function: var(--spring); }
+  36%, 66% { width: 1.85em; animation-timing-function: var(--snap); }
+  80%, 100% { width: .76em; }
+}
+@keyframes roll {
+  0%, 24% { left: .085em; animation-timing-function: var(--snap); }
+  44%, 60% { left: calc(100% - .4em); animation-timing-function: var(--snap); }
+  80%, 100% { left: .085em; }
+}
+
+/* Lettres qui sautent */
+#h-cv { line-height: 1.16; }
+.hop { display: inline-block; white-space: nowrap; }
+.hop i { display: inline-block; font-style: normal; transform-origin: 50% 100%; animation: hop 4.2s calc(var(--i) * .09s) infinite; }
+@keyframes hop {
+  0%, 50% { transform: none; color: inherit; animation-timing-function: ease-in; }
+  54% { transform: scale(1.15, .78); animation-timing-function: cubic-bezier(.2, .8, .3, 1); }
+  64% { transform: translateY(-.18em) rotate(-9deg); color: var(--blue); animation-timing-function: cubic-bezier(.6, 0, .9, .5); }
+  73% { transform: scale(1.12, .84); color: var(--blue); animation-timing-function: var(--spring); }
+  82%, 100% { transform: none; color: inherit; }
+}
+
+/* Carreaux géométriques */
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); flex: none; width: clamp(128px, 19vw, 330px); }
+.tiles i { aspect-ratio: 1; background: var(--ink); animation: turn 6.4s calc(var(--i) * -.8s) infinite; }
+.tiles i:nth-child(3n+1) { border-radius: 100% 0 0 0; }
+.tiles i:nth-child(3n+2) { border-radius: 0 100% 100% 0; background: var(--blue); }
+.tiles i:nth-child(3n) { clip-path: polygon(0 0, 100% 100%, 0 100%); }
+.tiles i:nth-child(6) { clip-path: none; border-radius: 50%; background: var(--blue); }
+@keyframes turn {
+  0%, 12% { rotate: 0deg; animation-timing-function: var(--spring); }
+  22%, 37% { rotate: 90deg; animation-timing-function: var(--spring); }
+  47%, 62% { rotate: 180deg; animation-timing-function: var(--spring); }
+  72%, 87% { rotate: 270deg; animation-timing-function: var(--spring); }
+  97%, 100% { rotate: 360deg; }
+}
+
+/* Anneau de la note */
+.stats li { position: relative; }
+.stats b { font-variant-numeric: tabular-nums; }
+.ring { position: absolute; right: 0; top: 0; width: clamp(38px, 5.2vw, 92px); transform: rotate(-90deg); }
+.ring circle { fill: none; stroke: #dcdcdc; stroke-width: 17; }
+.ring circle + circle { stroke: var(--blue); stroke-dasharray: var(--part) 1; animation: fill 1.6s var(--snap) both; }
+@keyframes fill { from { stroke-dasharray: 0 1; } }
+
+/* Globe en points */
+.dark__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.dark__head h2 { white-space: nowrap; }
+.globe { flex: none; width: clamp(104px, 29vw, 500px); aspect-ratio: 1; }
+.dark__head + .dark__lead { margin-top: clamp(36px, 4vw, 76px); }
+
+/* Autocollant */
+.sticker { position: absolute; z-index: 1; right: -76px; top: -62px; width: 168px; aspect-ratio: 1; display: grid; place-items: center; animation: wobble 2.4s steps(1) infinite; }
+.sticker .shape { position: absolute; inset: 0; width: 100%; background: var(--blue); }
+.sticker span { position: relative; color: #fff; font-weight: 700; font-size: 29px; line-height: 1; letter-spacing: -.05em; }
+@keyframes wobble { 0%, 100% { rotate: -12deg; } 25% { rotate: -7deg; } 50% { rotate: -13deg; } 75% { rotate: -17deg; } }
+
+@media (max-width: 820px) {
+  .sticker { right: -8px; top: -46px; width: 118px; }
+  .sticker span { font-size: 21px; }
+  .pull__frame > b { width: 7px; height: 7px; margin: -4.5px; }
+}
+
+@media (max-width: 480px) {
+  .ring { display: none; }
+  .tiles { width: 108px; }
+  .head { gap: 14px; }
+}

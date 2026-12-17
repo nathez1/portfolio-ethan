@@ -1,6 +1,9 @@
 // Génère index.html et projets.html à partir de content.mjs.  Usage : node build.mjs
 import { writeFileSync } from "node:fs";
 import { person, sites, skills, videos, ugcMore, ugcStats, ugcStory, posters, designs, about, jobs, studies, languages, tools } from "./content.mjs";
+import { band, globe, hopping, pulled, ring, shapes, sparks, sticker, stretched, tiles } from "./motion.mjs";
+import { film } from "./film.mjs";
+import { crossed, cuts, opening, openingGate, pit } from "./plus.mjs";
 
 const pad = (n) => String(n).padStart(2, "0");
 const arrow = `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19M13 4l8 8-8 8"/></svg>`;
@@ -49,18 +52,9 @@ const storyRow = (s) => `
       <div class="story"><div class="story__text"><h3>${s.title}</h3>${s.items.map((t) => `<p>${t}</p>`).join("")}</div>
         <div class="${s.shots ? `shots${s.shots.length > 1 && !s.stacked ? " shots--2" : ""}` : "brands"}">${s.shots ? s.shots.map(shotTile).join("") : brandList()}</div></div>`;
 
-// Bulles décoratives : [bord, x, y, diamètre] en vw.
-const BUBBLES = {
-  sites: [["right", -4, 3, 11], ["right", 9, 8.4, 2.6]],
-  apropos: [["left", -4, 0.4, 8], ["left", 5.4, 2.2, 1.7]],
-  competences: [["right", -3, 0.6, 7.6], ["right", 6.4, 5, 1.6]],
-  "cv-video": [["left", -3.4, 0.6, 7.6], ["left", 5.6, 1.4, 2.2]],
-  videos: [["right", -4.4, -0.6, 10], ["right", 7.4, 2, 2]],
-  design: [["right", -5, 0.8, 13], ["right", 10, 7.6, 3], ["right", 14.6, 5.4, 1.2]],
-  parcours: [["left", 5, -4, 9], ["left", 15.6, -2, 3.6], ["right", -2, -5, 12]],
-  projets: [["right", -4, 2, 13], ["right", 11, 10, 2.8]],
-};
-const bubbles = (id) => BUBBLES[id].map(([side, x, y, size]) => `<i class="bubble bubble--${side}" style="--x:${x};--y:${y};--s:${size}" aria-hidden="true"></i>`).join("");
+// Mots des bandeaux : les marques tournées en UGC et les formats de design, sans doublon.
+const ugcBrands = [...new Set([...videos, ...ugcMore].map((v) => v.brand))].filter((brand) => !["Agence web", "Comparateur", "Campagne IA"].includes(brand));
+const designTypes = [...new Set([...posters.map(() => "Affiche"), ...designs.map((d) => d.type)])].slice(0, 9);
 
 const designTile = (d) => `
         <figure class="work"${d.ratio ? ` style="--r:${d.ratio}"` : ""}>
@@ -107,6 +101,9 @@ const head = (title, description) => `<!doctype html>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/jbmono.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="film.css">
+<link rel="stylesheet" href="plus.css">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>`;
@@ -130,7 +127,10 @@ const footer = (base) => `
   <small>@2026 Ethan Pierre</small><small>Bagneaux-sur-Loing, 77</small><small>Permis B</small>
 </footer>`;
 
+const scripts = (...extra) => ["script", "motion", ...extra].map((name) => `<script src="${name}.js" defer></script>`).join("\n");
+
 const html = `${head("Ethan Pierre, créateur de contenu et webdesigner", "Portfolio d'Ethan Pierre : sites web, vidéos UGC, réseaux sociaux et design graphique.")}
+${openingGate}${opening}
 <a class="skip" href="#sites">Aller aux projets</a>
 ${header("")}
 
@@ -140,7 +140,7 @@ ${header("")}
     <div class="stage">
       <img class="stage__photo" src="assets/img/hero.webp" alt="Ethan Pierre en t-shirt blanc, en extérieur, devant une forêt et un ciel bleu" fetchpriority="high">
       <h1 id="titre"><span class="sr">Ethan Pierre, créateur de contenu et webdesigner</span>
-        <span aria-hidden="true"><span>${blurTail("CRÉATEUR", 3)}</span><span>DE ${blurTail("CONTENU", 4)}</span><span>&amp; WEBDESIGN</span></span></h1>
+        <span aria-hidden="true"><span>${blurTail("CRÉATEUR", 3)}</span><span>DE ${blurTail("CONTENU", 4)}</span><span>${pulled("&amp; WEBDESIGN")}</span></span></h1>
       <div class="stage__aside">
         <p>MON CV EN VIDÉO.</p>
         <video muted loop playsinline autoplay preload="metadata" poster="assets/img/cv-cle.webp" src="assets/video/cv-video-loop.mp4" aria-hidden="true" tabindex="-1"></video>
@@ -155,41 +155,44 @@ ${header("")}
       <p class="sign__text mono">JE CHERCHE UN POSTE EN MARKETING DIGITAL : <span>CRÉATEUR DE CONTENU, COMMUNITY MANAGER OU PORTE-PAROLE.</span></p>
     </div>
   </section>
+${film}
 
-  <section class="wrap block" id="sites" aria-labelledby="h-sites">${bubbles("sites")}
-    <h2 id="h-sites"><em>MES</em> SITES WEB</h2>
+  <section class="wrap block" id="sites" aria-labelledby="h-sites">
+    <div class="head"><h2 id="h-sites" data-wave><em>MES</em> SITES WEB</h2>${sparks}</div>
     <div class="grid">${sites.map(siteTile).join("")}
         <div class="grid__note"><p>${sites.length} SITES EN LIGNE, <span>DE LA MAQUETTE AU CODE.</span><br>CHAQUE MARQUE A SON TON, SA TYPO ET SA COULEUR.<br><span>CLIQUE SUR UNE IMAGE POUR OUVRIR LE SITE.</span></p>
           <a class="more" href="projets.html">tous les projets ${arrow}</a></div>
     </div>
   </section>
 
-  <section class="wrap block about" id="apropos" aria-labelledby="h-about">${bubbles("apropos")}
+  <section class="wrap block about" id="apropos" aria-labelledby="h-about">
     <div class="about__text">
-      <h2 id="h-about"><em>À PROPOS</em> DE MOI</h2>
+      <h2 id="h-about">${stretched}</h2>
       <div class="about__lead">${about.map((p) => `<p${p.soft ? ' class="soft"' : ""}>${p.text}</p>`).join("")}</div>
       <a class="more" href="#parcours">voir mon parcours ${arrow}</a>
     </div>
     <img class="about__big" src="assets/img/ethan-portrait.webp" alt="Portrait d'Ethan Pierre en extérieur, t-shirt blanc, devant une forêt" loading="lazy">
   </section>
+${cuts}
 
-  <section class="wrap block" id="competences" aria-labelledby="h-skills">${bubbles("competences")}
+  <section class="wrap block" id="competences" aria-labelledby="h-skills">
     <h2 class="sr" id="h-skills">Compétences</h2>
+    ${shapes}
     <ul class="skills">${skills.map(skillRow).join("")}
     </ul>
   </section>
 
-  <section class="wrap block" id="cv-video" aria-labelledby="h-cv">${bubbles("cv-video")}
-    <div class="split"><h2 id="h-cv"><em>ET SI ON FAISAIT</em> MIEUX QU'UN CV ?</h2>
+  <section class="wrap block" id="cv-video" aria-labelledby="h-cv">
+    <div class="split"><h2 id="h-cv"><em>ET SI ON FAISAIT</em> <span class="sr">MIEUX</span><span aria-hidden="true">${hopping("MIEUX")}</span> QU'UN CV ?</h2>
       <p class="mono">CONCEPT, SCRIPT, TOURNAGE ET MONTAGE.<br><span>MON CV EN 1 MIN 29, DIFFUSÉ SUR LINKEDIN.</span></p></div>
     <video class="player" id="cv-player" controls playsinline preload="metadata" poster="assets/img/cv-affiche.webp" src="assets/video/cv-video.mp4" aria-label="CV vidéo d'Ethan Pierre"></video>
   </section>
-
-  <section class="block" id="videos" aria-labelledby="h-videos">${bubbles("videos")}
+${band(ugcBrands, "blue")}
+  <section class="block" id="videos" aria-labelledby="h-videos">
     <div class="wrap">
-      <div class="split"><h2 id="h-videos"><em>MON EXPÉRIENCE</em> UGC, EN VIDÉO</h2>
+      <div class="split"><h2 id="h-videos" data-wave><em>MON EXPÉRIENCE</em> UGC, EN VIDÉO</h2>
         <p class="mono"><span class="if-hover">SURVOLE UNE VIDÉO POUR UN APERÇU.<br></span>CLIQUE POUR LA LIRE AVEC LE SON.</p></div>
-      <ul class="stats">${ugcStats.map((s) => `<li><b>${s.value}</b><span>${s.label}</span></li>`).join("")}</ul>
+      <ul class="stats">${ugcStats.map((s) => `<li><b>${s.value}</b><span>${s.label}</span>${s.value === "4,9/5" ? ring(4.9 / 5) : ""}</li>`).join("")}</ul>
     </div>
     <ul class="reels" tabindex="0" aria-label="Vidéos, défilement horizontal">${videos.map(videoTile).join("")}
     </ul>
@@ -198,18 +201,18 @@ ${header("")}
       ${ugcStory.map(storyRow).join("")}
     </div>
   </section>
-
-  <section class="wrap block" id="design" aria-labelledby="h-design">${bubbles("design")}
-    <h2 id="h-design"><em>DESIGN</em> GRAPHIQUE<sup>[${pad(posters.length + designs.length)}]</sup></h2>
+${crossed(designTypes, tools.slice(0, 8))}
+  <section class="wrap block" id="design" aria-labelledby="h-design">
+    <div class="head"><h2 id="h-design" data-wave><em>DESIGN</em> GRAPHIQUE<sup>[${pad(posters.length + designs.length)}]</sup></h2>${tiles}</div>
     <div class="posters">${posters.map(designTile).join("")}
     </div>
     <div class="works">${designs.map(designTile).join("")}
     </div>
   </section>
 
-  <section class="dark" id="parcours" aria-labelledby="h-parcours">${bubbles("parcours")}
+  <section class="dark" id="parcours" aria-labelledby="h-parcours">
     <div class="wrap">
-      <h2 class="focus" id="h-parcours">[ PARCOURS ]</h2>
+      <div class="dark__head"><h2 class="focus" id="h-parcours" data-wave>[ PARCOURS ]</h2>${globe}</div>
       <p class="dark__lead">Trois alternances, deux stages et un premier job en équipe.<br>À chaque fois, une marque à faire connaître et des gens à qui parler.</p>
       <ol class="jobs">${jobs.map(jobRow).join("")}
       </ol>
@@ -220,10 +223,10 @@ ${header("")}
       </div>
     </div>
   </section>
-
+${band(["Je cherche un poste", "Marketing digital", "Création de contenu", "Community management", "Porte-parole"], "blue")}
   <section class="contact" id="contact" aria-labelledby="h-contact">
     <img class="contact__bg" src="assets/img/contact.webp" alt="" loading="lazy">
-    <div class="card">
+    <div class="card">${sticker("DISPO !")}
       <img src="assets/img/contact-photo.webp" alt="Ethan Pierre, souriant, en chemise claire" loading="lazy">
       <h2 id="h-contact">ON TRAVAILLE ENSEMBLE ?</h2>
       <p class="mono">UN POSTE, UNE CAMPAGNE OU UN SITE À CRÉER.<br><span>ÉCRIS-MOI OU APPELLE-MOI.</span></p>
@@ -232,14 +235,14 @@ ${header("")}
     </div>
   </section>
 </main>
-
+${pit}
 ${footer("")}
 
 <dialog class="viewer" aria-labelledby="viewer-title">
   <div class="viewer__bar"><p id="viewer-title"></p><button type="button" class="viewer__close">fermer</button></div>
   <div class="viewer__body"></div>
 </dialog>
-<script src="script.js" defer></script>
+${scripts("plus", "pit", "film")}
 </body>
 </html>
 `;
@@ -248,13 +251,13 @@ const projects = `${head("Mes sites web, Ethan Pierre", "Tous les sites web con�
 <a class="skip" href="#projets">Aller aux projets</a>
 ${header("index.html")}
 
-<main class="wrap projects" id="projets">${bubbles("projets")}
+<main class="wrap projects" id="projets">
   <a class="back" href="index.html#sites">${arrow} accueil</a>
-  <h1 class="projects__title"><em>TOUS MES</em> PROJETS WEB<sup>[${pad(sites.length)}]</sup></h1>
+  <div class="head"><h1 class="projects__title"><em>TOUS MES</em> PROJETS WEB<sup>[${pad(sites.length)}]</sup></h1>${sparks}</div>
   ${sites.map(projectRow).join("")}
 </main>
 ${footer("index.html")}
-<script src="script.js" defer></script>
+${scripts("plus")}
 </body>
 </html>
 `;
